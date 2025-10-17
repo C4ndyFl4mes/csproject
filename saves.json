@@ -1,0 +1,30 @@
+[
+    {
+        "ID": 1,
+        "Name": "Test",
+        "Data": {
+            "HiddenWord": "arbetsam",
+            "Guesses": ["A", "B", "O", "C", "E"],
+            "WrongGuesses": ["O", "C"]
+        },
+        "DateTime": "2025-10-16 08:51"
+    },
+    {
+        "ID": 2,
+        "Name": "Slot 2",
+        "Data": null,
+        "DateTime": null
+    },
+    {
+        "ID": 3,
+        "Name": "Slot 3",
+        "Data": null,
+        "DateTime": null
+    },
+    {
+        "ID": 4,
+        "Name": "Slot 4",
+        "Data": null,
+        "DateTime": null
+    }
+]
