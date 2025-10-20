@@ -1,22 +1,26 @@
 namespace csproject;
 
+/*
+    En klass för huvudmenyn.
+*/
+
 public class Menu : KeyInput
 {
-    private List<MenuItem> _items = [];
-    private int _focusedIndex = 0;
-    private Save? _save = null;
-    public bool Exit { get; set; } = false;
+    private List<MenuItem> _items = []; // Menyalternativ.
+    private int _focusedIndex = 0;      // Vilket alternativ som är i fokus.
+    private Save? _save = null;         // Håller reda på save.
+    public bool Exit { get; set; } = false; // Om programmet ska stängas eller inte.
 
     // En enum för att underlätta vad siffrorna betyder.
     private enum MenuOption
     {
-        Continue = 0, New = 1, List = 2, Exit = 3
+        Play = 0, List = 1, Exit = 2
     }
 
     public Menu(List<MenuItem> items, Save save)
     {
         _items = items;
-        _save = save;
+        _save = save; // Kunde nog ha skapats här istället för att ta emot från Program.cs.
 
         Write(_items, _focusedIndex);
     }
@@ -27,6 +31,7 @@ public class Menu : KeyInput
         Navigate(keyInfo.Key);
     }
 
+    // Navigering.
     private void Navigate(ConsoleKey key)
     {
         switch (key)
@@ -48,15 +53,15 @@ public class Menu : KeyInput
         Write(_items, _focusedIndex);
     }
 
+    // Vad som händer när användaren klickar enter i huvudmenyn.
     private void Enter(int index)
     {
         Console.Clear();
         MenuOption option = (MenuOption)_items[index].ID; // Konverterar till enum-typen MenuOption.
         switch (option)
         {
-            case MenuOption.Continue:
-                // Console.WriteLine("Fortsätt!");
-                
+            case MenuOption.Play:
+
                 if (_save != null)
                 {
                     _save.Cancel = false;
@@ -65,16 +70,17 @@ public class Menu : KeyInput
                     {
                         _save.KeyboardInput();
                     } while (!_save.Cancel);
-                    
                 }
-                break;
-            case MenuOption.New:
-                Console.WriteLine("Nytt Spel!");
                 break;
             case MenuOption.List:
                 WordList wordList = new();
-                wordList.Write();
-                string? text = Console.ReadLine();
+                do
+                {
+                    wordList.Write();
+                    wordList.KeyboardInput();
+                } while (wordList.OnWordList);
+
+                // string? text = Console.ReadLine();
                 break;
             case MenuOption.Exit:
                 Exit = true;
@@ -84,21 +90,35 @@ public class Menu : KeyInput
         }
     }
 
+    // Skriver ut huvudmenyn.
     private static void Write(List<MenuItem> items, int index)
     {
         Console.Clear();
+        Console.WriteLine($"{new string(' ', 6)}Huvudmeny\n");
         for (int i = 0; i < items.Count(); i++)
         {
             Console.ForegroundColor = ConsoleColor.White;
             if (i == index)
             {
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine($"{items[i].Title}", Console.ForegroundColor);
+                Console.WriteLine($"+{new string('-', 20)}+");
+                int leftSpace = (20 - items[i].Title.Length) / 2;
+                int rightSpace = 20 - items[i].Title.Length - leftSpace;
+                Console.WriteLine($"|{new string(' ', leftSpace)}{items[i].Title}{new string(' ', rightSpace)}|", Console.ForegroundColor);
+                Console.WriteLine($"+{new string('-', 20)}+");
             }
             else
             {
-                Console.WriteLine(items[i].Title);
+                Console.WriteLine($"+{new string('-', 20)}+");
+                int leftSpace = (20 - items[i].Title.Length) / 2;
+                int rightSpace = 20 - items[i].Title.Length - leftSpace;
+                Console.WriteLine($"|{new string(' ', leftSpace)}{items[i].Title}{new string(' ', rightSpace)}|");
+                Console.WriteLine($"+{new string('-', 20)}+");
             }
         }
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
+        Console.WriteLine(string.Empty);
+        Console.WriteLine("Navigera med upp och ned pil, samt enter för att välja.");
+        Console.ResetColor();
     }
 }
