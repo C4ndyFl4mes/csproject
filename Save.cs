@@ -160,7 +160,7 @@ public class Save : KeyInput
             Console.WriteLine($"{saves[index].Name} är tom.");
         }
         Console.WriteLine("Navigera med upp och ned pil.");
-        Console.WriteLine("Enter -> köra spel | mellanslag -> nytt spel | ESC -> huvudmenyn");
+        Console.WriteLine("Enter -> köra spel | mellanslag -> nytt spel | backspace -> radera spel | ESC -> huvudmenyn");
         Console.ResetColor();
     }
 
